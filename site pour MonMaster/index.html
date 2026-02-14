@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Neurosciences & Neuropsychologie</title>
+
+<style>
+:root{
+  --bg:#ffffff;
+  --text:#111827;
+  --muted:#6b7280;
+  --line:#e5e7eb;
+  --accent:#0b3a6a;
+  --card:#f9fafb;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+.wrap{
+  max-width:1000px;
+  margin:auto;
+  padding:30px 20px 60px;
+}
+
+header{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.avatar{
+  width:70px;
+  height:70px;
+  border-radius:16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  color:var(--accent);
+  font-size:22px;
+}
+
+h1{margin:0;font-size:28px}
+.tag{color:var(--muted);margin-top:6px}
+
+nav{
+  margin:20px 0 30px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--accent);
+  font-weight:600;
+  border:1px solid var(--line);
+  padding:8px 12px;
+  border-radius:12px;
+}
+
+section{
+  border-top:1px solid var(--line);
+  padding:26px 0;
+}
+
+h2{
+  margin:0 0 12px;
+  font-size:18px;
+  color:var(--accent);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:16px;
+}
+
+.card{
+  grid-column:span 6;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px;
+}
+
+.card h3{
+  margin:0 0 6px;
+  font-size:16px;
+}
+
+.meta{
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+
+.pill{
+  display:inline-block;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:6px 10px;
+  margin:6px 8px 0 0;
+  font-size:13px;
+}
+
+footer{
+  border-top:1px solid var(--line);
+  padding-top:18px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+@media(max-width:760px){
+  .card{grid-column:span 12;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="avatar">NP</div>
+  <div>
+    <h1>Ton Nom — Neurosciences</h1>
+    <div class="tag">Neuropsychologie • Cognition • Méthodologie scientifique</div>
+  </div>
+</header>
+
+<nav>
+  <a href="#apropos">À propos</a>
+  <a href="#projets">Projets</a>
+  <a href="#competences">Compétences</a>
+  <a href="#formation">Formation</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="apropos">
+<h2>À propos</h2>
+<p>
+Étudiant en neurosciences intéressé par la neuropsychologie, la cognition et
+l’évaluation des fonctions cognitives. Je développe des compétences en analyse
+de données, méthodologie expérimentale et lecture critique d’articles scientifiques.
+</p>
+<p>
+Objectif : intégrer un Master en neuropsychologie / neurosciences cognitives
+et contribuer à des projets de recherche ou cliniques.
+</p>
+</section>
+
+<section id="projets">
+<h2>Projets académiques</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Mini-revue scientifique</h3>
+<div class="meta">Synthèse d’articles • esprit critique</div>
+<p>Revue thématique sur les fonctions exécutives et les réseaux frontaux avec
+analyse des modèles théoriques et implications cliniques.</p>
+</div>
+
+<div class="card">
+<h3>Analyse de données</h3>
+<div class="meta">Python / R • statistiques</div>
+<p>Nettoyage de données, statistiques descriptives, tests d’hypothèses
+et visualisations reproductibles.</p>
+</div>
+
+<div class="card">
+<h3>Fiches neuroanatomie</h3>
+<div class="meta">Structure ↔ fonction ↔ symptômes</div>
+<p>Création de fiches liant régions cérébrales, fonctions cognitives
+et profils neuropsychologiques.</p>
+</div>
+
+<div class="card">
+<h3>Projet mémoire (préparation)</h3>
+<div class="meta">Question de recherche • protocole</div>
+<p>Construction d’une question de recherche, variables,
+plan méthodologique et limites.</p>
+</div>
+
+</div>
+</section>
+
+<section id="competences">
+<h2>Compétences</h2>
+
+<span class="pill">Neuropsychologie</span>
+<span class="pill">Neuroanatomie</span>
+<span class="pill">Cognition</span>
+<span class="pill">Statistiques</span>
+<span class="pill">Python</span>
+<span class="pill">R</span>
+<span class="pill">Lecture d’articles</span>
+<span class="pill">Méthodologie</span>
+
+</section>
+
+<section id="formation">
+<h2>Formation</h2>
+<p>
+Licence
