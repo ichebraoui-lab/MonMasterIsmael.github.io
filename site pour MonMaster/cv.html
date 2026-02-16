@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV — Portfolio Neurosciences</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --deep-blue: #0a1f44;
+  --neural-cyan: #00d4ff;
+  --synapse-pink: #ff006e;
+  --cortex-gray: #1a1d29;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #0a1f44 0%, #1a1d29 100%);
+  color: #ffffff;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+.neural-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.03;
+  z-index: 0;
+  background-image: 
+    radial-gradient(circle at 20% 30%, var(--neural-cyan) 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, var(--synapse-pink) 1px, transparent 1px);
+  background-size: 200px 200px, 250px 250px;
+  animation: neuralPulse 20s ease-in-out infinite;
+}
+
+@keyframes neuralPulse {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.06; }
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  padding: 60px 0;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--neural-cyan);
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--neural-cyan);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--neural-cyan);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.page-hero {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.page-tag {
+  color: var(--synapse-pink);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ffffff 0%, var(--neural-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.page-subtitle {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cv-section {
+  padding: 60px 0;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  color: var(--neural-cyan);
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+.timeline {
+  position: relative;
+  padding: 40px 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--neural-cyan), transparent);
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  gap: 40px;
+  margin-bottom: 60px;
+  align-items: center;
+}
+
+.timeline-item:nth-child(even) .timeline-content:first-child {
+  order: 3;
+}
+
+.timeline-content {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 30px;
+  transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--neural-cyan);
+  transform: translateY(-5px);
+}
+
+.timeline-date {
+  text-align: center;
+  color: var(--neural-cyan);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.timeline-marker {
+  width: 20px;
+  height: 20px;
+  background: var(--neural-cyan);
+  border-radius: 50%;
+  margin: 0 auto;
+  box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.2);
+  position: relative;
+  z-index: 2;
+}
+
+.timeline-content h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.timeline-content .institution {
+  color: var(--synapse-pink);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.timeline-content p {
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.8;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.skill-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 40px;
+  transition: all 0.3s ease;
+}
+
+.skill-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--neural-cyan);
+  transform: translateY(-5px);
+}
+
+.skill-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: white;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.skill-icon {
+  font-size: 32px;
+}
+
+.skill-bar-container {
+  margin-bottom: 20px;
+}
+
+.skill-bar-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.skill-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neural-cyan), var(--synapse-pink));
+  border-radius: 10px;
+  transition: width 1s ease-out;
+}
+
+.certifications-list {
+  list-style: none;
+  margin-top: 40px;
+}
+
+.certification-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 25px 30px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.certification-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--neural-cyan);
+}
+
+.certification-info h4 {
+  font-size: 18px;
+  color: white;
+  margin-bottom: 5px;
+}
+
+.certification-info p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+.certification-date {
+  color: var(--neural-cyan);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+footer {
+  padding: 60px 0 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 100px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 40px;
+}
+
+.footer-about h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  margin-bottom: 15px;
+  color: var(--neural-cyan);
+}
+
+.footer-about p {
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.8;
+}
+
+.footer-links h4 {
+  font-size: 16px;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  display: block;
+  padding: 8px 0;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--neural-cyan);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+  .container { padding: 0 30px; }
+  .page-title { font-size: 48px; }
+  .timeline::before { left: 20px; }
+  .timeline-item {
+    grid-template-columns: 40px 1fr;
+    gap: 20px;
+  }
+  .timeline-item .timeline-date { display: none; }
+  .timeline-item .timeline-content:first-child { order: 2; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .footer-content { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { gap: 20px; font-size: 14px; }
+  .page-title { font-size: 36px; }
+}
+</style>
+</head>
+
+<body>
+<div class="neural-bg"></div>
+
+<div class="container">
+  <header>
+    <nav>
+      <div class="logo">NP</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-tag">Parcours</div>
+    <h1 class="page-title">Curriculum Vitae</h1>
+    <p class="page-subtitle">
+      Formation, expériences et compétences en neurosciences et neuropsychologie
+    </p>
+  </div>
+
+  <section class="cv-section">
+    <h2 class="section-title">Formation académique</h2>
+    
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>Baccalauréat</h3>
+          <div class="institution">Lycée Jules Guesde</div>
+          <p>
+            Spécialité Mathématiques et SVT, avec la note de 17/20 en SVT. 
+	    obtention du Baccalauréat général avec mention.
+          </p>
+        </div>
+        <div class="timeline-marker-container">
+          <div class="timeline-date">2019-2022</div>
+          <div class="timeline-marker"></div>
+        </div>
+        <div></div>
+      </div>
+
+      <div class="timeline-item">
+        <div></div>
+        <div class="timeline-marker-container">
+          <div class="timeline-date">Juillet 2020</div>
+          <div class="timeline-marker"></div>
+        </div>
+        <div class="timeline-content">
+          <h3>CDD Agent Administratif</h3>
+          <div class="institution">Carsat, caisse de retraite</div>
+          <p>
+            service d'archivage de la Direction Comptable et Maîtrise des Risques, du 3 juillet 2020 au 24 juillet 2020.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>Licence sciences de la vie</h3>
+          <div class="institution">Faculté des sciences, Université de Montpellier</div>
+          <p>
+            formation pluridisciplinaire axée sur la neurobiologie, la neurophysiologie et le fonctionnement du système nerveux, du niveau cellulaire aux fonctions intégrées. Acquisition de bases solides en cognition, physiologie et méthodes expérimentales (travaux pratiques, analyse de données, raisonnement scientifique), avec une approche orientée compréhension des mécanismes cérébraux et du comportement.
+          </p>
+        </div>
+        <div class="timeline-marker-container">
+          <div class="timeline-date">2022-2026</div>
+          <div class="timeline-marker"></div>
+        </div>
+        <div></div>
+      </div>
+
+      <div class="timeline-item">
+        <div></div>
+        <div class="timeline-marker-container">
+          <div class="timeline-date">2024</div>
+          <div class="timeline-marker"></div>
+        </div>
+        <div class="timeline-content">
+          <h3>Employé Drive Mars - Mai 2024</h3>
+          <div class="institution">Leclerc Drive Lattes</div>
+          <p>
+            préparation et gestion de commandes clients en environnement logistique à flux tendu, avec respect des délais et des procédures qualité. Travail en équipe, rigueur opérationnelle, gestion des priorités et fiabilité dans l’exécution des tâches. Développement de compétences en organisation, efficacité et sens du service.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <h2 class="section-title">Compétences techniques</h2>
+    
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3><span class="skill-icon">💉</span>Pratique</h3>
+        <div class="skill-bar-container">
+          <div class="skill-bar-label">
+            <span>Technique opératoire</span>
+            <span>100%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 100%"></div>
+          </div>
+        </div>
+        <div class="skill-bar-container">
+          <div class="skill-bar-label">
+            <span>Pratique comportement animal et physiologie encéphalique</span>
+            <span>90%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 90%"></div>
+          </div>
+        </div>
+        <div class="skill-bar-container">
+          <div class="skill-bar-label">
+            <span>SV (biochimie physiologie végétale...)</span>
+            <span>80%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 80%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3><span class="skill-icon">🧪</span> Utile</h3>
+        <div class="skill-bar-container">
+          <div class="skill-bar-label">
+            <span>Statistique</span>
+            <span>80%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 80%"></div>
+          </div>
+        </div>
+        <div class="skill-bar-container">
+          <div class="skill-bar-label">
+            <span>Curiosité</span>
+            <span>100%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 100%"></div>
+          </div>
+        </div>
+        <div class="skill-bar-container">
+          <div class="skill-bar-label">
+            <span>Assiduitée</span>
+            <span>100%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3><span class="skill-icon">🧠</span> Neurosciences</h3>
+        <div class="skill-bar-container">
+          <div class="skill-bar-label">
+            <span>Neuroanatomie fonctionnelle</span>
+            <span>95%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 95%"></div>
+          </div>
+        </div>
+        <div class="skill-bar-container">
+          <div class="skill-bar-label">
+            <span>Évaluation neuropsychologique</span>
+            <span>50%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 50%"></div>
+          </div>
+        </div>
+        <div class="skill-bar-container">
+          <div class="skill-bar-label">
+            <span>Méthodologie expérimentale</span>
+            <span>85%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 85%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <h2 class="section-title">Formations complémentaires</h2>
+    
+    <ul class="certifications-list">
+      <li class="certification-item">
+        <div class="certification-info">
+          <h4>Session de formation</h4>
+          <p>Attentats du 13/11/2015 : quels enjeux criminalistiques et évolutions
+induites</p>
+        </div>
+        <div class="certification-date">13 novembre 2025 à 18H-20H</div>
+      </li>
+      
+      <li class="certification-item">
+        <div class="certification-info">
+          <h4>Session de formation</h4>
+          <p>Soumission chimique ou vulnérabilité chimique :
+perspectives d'enquêtes</p>
+        </div>
+        <div class="certification-date">jeudi 18 septembre 2025 à 18h00</div>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-about">
+        <h3>Portfolio Neurosciences</h3>
+        <p>
+          J'aime explorer les mécanismes cognitifs et neurologiques qui façonnent notre 
+          comportement, notre pensée et notre conscience. Toujours à la recherche de nouvelles 
+          opportunités d'apprentissage et de collaboration.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:i.chebraoui@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/ismael-chebraoui-743615363/">LinkedIn</a></li>
+          <li><a href="tel:+33749320000">Téléphone : 07 49 32 00 00</a></li>
+          <li><a href="https://github.com/ichebraoui-lab">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Portfolio Neurosciences. Conçu pour l'excellence académique.</p>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
