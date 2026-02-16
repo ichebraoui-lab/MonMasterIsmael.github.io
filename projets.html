@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projets — Portfolio Neurosciences</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --deep-blue: #0a1f44;
+  --neural-cyan: #00d4ff;
+  --synapse-pink: #ff006e;
+  --cortex-gray: #1a1d29;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #0a1f44 0%, #1a1d29 100%);
+  color: #ffffff;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+.neural-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.03;
+  z-index: 0;
+  background-image: 
+    radial-gradient(circle at 20% 30%, var(--neural-cyan) 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, var(--synapse-pink) 1px, transparent 1px);
+  background-size: 200px 200px, 250px 250px;
+  animation: neuralPulse 20s ease-in-out infinite;
+}
+
+@keyframes neuralPulse {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.06; }
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  padding: 60px 0;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--neural-cyan);
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--neural-cyan);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--neural-cyan);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.page-hero {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.page-tag {
+  color: var(--synapse-pink);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ffffff 0%, var(--neural-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.page-subtitle {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.projects-container {
+  padding: 60px 0 100px;
+}
+
+.project-detail {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 60px;
+  margin-bottom: 60px;
+  transition: all 0.4s ease;
+}
+
+.project-detail:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.project-detail .project-meta {
+  font-size: 13px;
+  color: var(--synapse-pink);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.project-detail h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.project-status {
+  padding: 8px 20px;
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--neural-cyan);
+  border-radius: 30px;
+  font-size: 13px;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  font-weight: 500;
+}
+
+.project-description {
+  font-size: 17px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 40px;
+}
+
+.project-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-bottom: 40px;
+  padding: 30px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+}
+
+.info-item h4 {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.info-item p {
+  color: white;
+  font-size: 16px;
+}
+
+.project-section {
+  margin-top: 40px;
+}
+
+.project-section h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--neural-cyan);
+  margin-bottom: 20px;
+}
+
+.project-section p, .project-section ul {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+.project-section ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.project-section li {
+  padding: 12px 0;
+  padding-left: 30px;
+  position: relative;
+}
+
+.project-section li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--neural-cyan);
+  font-weight: 600;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.tag {
+  padding: 8px 16px;
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--neural-cyan);
+  border-radius: 20px;
+  font-size: 13px;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+footer {
+  padding: 60px 0 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 100px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 40px;
+}
+
+.footer-about h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  margin-bottom: 15px;
+  color: var(--neural-cyan);
+}
+
+.footer-about p {
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.8;
+}
+
+.footer-links h4 {
+  font-size: 16px;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  display: block;
+  padding: 8px 0;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--neural-cyan);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+  .container { padding: 0 30px; }
+  .page-title { font-size: 48px; }
+  .project-detail { padding: 40px; }
+  .project-detail h2 { font-size: 32px; }
+  .footer-content { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { gap: 20px; font-size: 14px; }
+  .page-title { font-size: 36px; }
+  .project-detail { padding: 30px; }
+  .project-info-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+<div class="neural-bg"></div>
+
+<div class="container">
+  <header>
+    <nav>
+      <div class="logo">NP</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-tag">Portfolio</div>
+    <h1 class="page-title">Mes Projets</h1>
+    <p class="page-subtitle">
+      Une sélection de travaux académiques et de recherche en neurosciences et neuropsychologie
+    </p>
+  </div>
+
+  <div class="projects-container">
+    
+    <article class="project-detail">
+      <div class="project-header">
+        <div>
+          <div class="project-meta">Developpement application • 2024</div>
+          <h2>Addictologie bien-être psychologique</h2>
+        </div>
+        <span class="project-status">en cours</span>
+      </div>
+
+      <p class="project-description">
+       plateforme numérique de santé publique conçue pour prévenir et réduire les dépendances liées aux écrans et aux contenus en ligne malsains (hyper-stimulation, violence extrême, pornographie, choc émotionnel).
+Son objectif est d’aider les utilisateurs à reprendre le contrôle de leurs usages numériques grâce à des outils fondés sur les neurosciences et la psychologie : évaluation des comportements à risque, programmes de rééducation attentionnelle et émotionnelle, éducation cognitive, et accompagnement communautaire modéré. J'adopte un design non addictif et une approche éthique, orientée prévention et soutien, afin de protéger la santé mentale, restaurer la régulation du comportement et favoriser des habitudes numériques saines.
+      </p>
+
+      <div class="project-info-grid">
+        <div class="info-item">
+          <h4>Durée</h4>
+          <p>en cours</p>
+        </div>
+        <div class="info-item">
+          <h4>Domaine</h4>
+          <p>Neuropsychologie addictologie</p>
+        </div>
+        <div class="info-item">
+          <h4>Format</h4>
+          <p>Revue narrative, code</p>
+        </div>
+      </div>
+
+      <div class="project-section">
+        <h3>Objectifs du projet</h3>
+        <ul>
+          <li>Prévenir et réduire les dépendances aux écrans et aux contenus numériques malsains en proposant des outils d’auto-évaluation et de régulation de l’usage.</li>
+          <li>Protéger la santé mentale des utilisateurs en limitant l’exposition compulsive aux contenus violents, choquants et hyper-stimulants en ligne.</li>
+          <li>Rééduquer les mécanismes d’attention, de contrôle exécutif et de régulation émotionnelle grâce à des protocoles fondés sur les neurosciences et la psychologie.</li>
+          <li>Offrir une plateforme éthique de santé publique favorisant un usage numérique conscient, contrôlé et bénéfique à long terme.</li>
+        </ul>
+      </div>
+
+      <div class="project-section">
+        <h3>Méthodologie</h3>
+        <p>
+          Le projet s'appuie sur une méthodologie à la fois scientifique et clinique, qui croise les apports des neurosciences, de la psychologie et de la santé publique. Il prend d'abord appui sur une revue approfondie de la littérature concernant les dépendances comportementales liées au numérique, la régulation des émotions et les mécanismes dopaminergiques. Ce travail permet de cerner les comportements à risque et de choisir des outils d'évaluation solides et validés.
+
+Forts de ces fondements, nous élaborons un modèle d'intervention structuré autour de quatre axes : la prévention, l'auto-évaluation, la rééducation cognitive et un accompagnement personnalisé. Ce modèle est intégré au sein d'une plateforme conçue avec une éthique rigoureuse et un design spécifiquement pensé pour éviter tout effet addictif.
+
+Les outils développés comprennent des modules de dépistage, des fonctionnalités de suivi de l'usage numérique et des exercices visant à renforcer le contrôle attentionnel et les fonctions exécutives, le tout dans le strict respect de la protection des données personnelles.
+
+Une phase pilote est ensuite mise en œuvre pour évaluer l'efficacité de la solution sur des indicateurs concrets de comportement et de bien-être. Les retours des professionnels de santé me permettrons d'affiner les protocoles avant un déploiement plus large. Enfin, le dispositif évolue en continu, s'enrichissant des données recueillies et des résultats observés sur le terrain.
+        </p>
+      </div>
+
+      <div class="project-tags">
+        <span class="tag">Fonctions exécutives</span>
+        <span class="tag">Neuroanatomie</span>
+        <span class="tag">Revue de littérature</span>
+        <span class="tag">Esprit critique</span>
+	<span class="tag">code et informatique</span>
+      </div>
+    </article>
+
+    <article class="project-detail">
+      <div class="project-header">
+        <div>
+          <div class="project-meta">Vulgarisation stéréotaxie • 2025</div>
+          <h2>TP neurobiologie intégré cognition</h2>
+        </div>
+        <span class="project-status">Terminé</span>
+      </div>
+
+      <p class="project-description">
+        Ce TP de neurobiologie intégrée et cognition m’a permis d’appliquer des techniques expérimentales de dissection et d’analyse cérébrale chez la souris afin de comprendre le repérage stéréotaxique et l’organisation fonctionnelle des structures profondes impliquées dans le contrôle moteur.
+      </p>
+
+      <div class="project-info-grid">
+        <div class="info-item">
+          <h4>Durée</h4>
+          <p>3 semaines</p>
+        </div>
+        <div class="info-item">
+          <h4>Outil</h4>
+          <p>Canva</p>
+        </div>
+        <div class="info-item">
+          <h4>Participants au projet</h4>
+          <p>2</p>
+        </div>
+      </div>
+
+      <div class="project-section">
+        <h3>Compétences développées</h3>
+        <ul>
+          <li>Réalisation d’une dissection de souris et extraction du cerveau</li>
+          <li>Réalisation et observation de coupes cérébrales</li>
+          <li>Repérage neuroanatomique de structures profondes</li>
+          <li>Compréhension du principe de la stéréotaxie et du ciblage cérébral</li>
+          <li>Lien entre anatomie, fonction cérébrale et applications cliniques</li>
+        </ul>
+      </div>
+
+      <div class="project-section">
+        <h3>Impact</h3>
+        <p>
+          Ce TP renforce la compréhension concrète du lien entre neuroanatomie, méthodes expérimentales et applications cliniques (comme la stimulation cérébrale profonde), et développe des compétences pratiques essentielles pour la recherche et les métiers des neurosciences.
+        </p>
+      </div>
+
+      <div class="project-tags">
+        <span class="tag">Stéréotaxie</span>
+        <span class="tag">neuroanatomie</span>
+        <span class="tag">noyau subthalamique</span>
+        <span class="tag">TP intégré cognition</span>
+        <span class="tag">coupes cérébrales</span>
+      </div>
+    </article>
+
+    <article class="project-detail">
+      <div class="project-header">
+        <div>
+          <div class="project-meta">TP dissection • 2025</div>
+          <h2>Procédés opératoires</h2>
+        </div>
+        <span class="project-status">Terminé</span>
+      </div>
+
+      <p class="project-description">
+        Les TP de physiologie animale m’ont permis de mettre en œuvre des techniques expérimentales invasives chez le rat Wistar afin de mesurer des paramètres physiologiques clés (volume sanguin total, fonction rénale, clairance de l’inuline) et de relier les mesures biologiques aux mécanismes de régulation de l’organisme.
+      </p>
+
+      <div class="project-info-grid">
+        <div class="info-item">
+          <h4>Durée</h4>
+          <p>4 mois</p>
+        </div>
+        <div class="info-item">
+          <h4>Format</h4>
+          <p>compte rendu type article</p>
+        </div>
+        <div class="info-item">
+          <h4>Structures</h4>
+          <p>recherche bibliographique</p>
+        </div>
+      </div>
+
+      <div class="project-section">
+        <h3>Contenu de l'atlas</h3>
+        <ul>
+          <li>Maîtrise des protocoles expérimentaux in vivo</li>
+          <li>Collecte et analyse de données physiologiques</li>
+          <li>Respect des protocoles d’éthique et de manipulation animale</li>
+          <li>Références bibliographiques pour approfondissement</li>
+        </ul>
+      </div>
+
+      <div class="project-section">
+        <h3>Objectif pédagogique</h3>
+        <p>
+          Ces TP apportent une compréhension concrète de la physiologie intégrée (rénale, cardiovasculaire, circulatoire) et développent des compétences techniques essentielles pour la recherche biomédicale, l’expérimentation animale et l’interprétation de paramètres physiologiques cliniquement pertinents.
+        </p>
+      </div>
+
+      <div class="project-tags">
+        <span class="tag">anatomie</span>
+        <span class="tag">Pédagogie</span>
+        <span class="tag">Visualisation</span>
+        <span class="tag">analyse de données</span>
+      </div>
+    </article>
+
+    <article class="project-detail">
+      <div class="project-header">
+        <div>
+          <div class="project-meta">TEXAS • 2025</div>
+          <h2>Technique de communication Anglais scientifique</h2>
+        </div>
+        <span class="project-status">terminé</span>
+      </div>
+
+      <p class="project-description">
+       Ce projet de communication scientifique en anglais consistait à analyser un article de recherche distribué aléatoirement. Le miens était sur le rôle de la rate dans la douleur aiguë et chronique, puis à en présenter la synthèse sous forme de séminaire scientifique de 5 minutes avec session de questions–réponses.
+      </p>
+
+      <div class="project-info-grid">
+        <div class="info-item">
+          <h4>groupe</h4>
+          <p>n=3</p>
+        </div>
+        <div class="info-item">
+          <h4>durée</h4>
+          <p>4 mois</p>
+        </div>
+        <div class="info-item">
+          <h4>langue</h4>
+          <p>Anglais</p>
+        </div>
+      </div>
+
+      <div class="project-section">
+        <h3>Hypothèses</h3>
+        <ul>
+          <li>H1 : Lecture et analyse critique d’un article scientifique en anglais</li>
+          <li>H2 : Synthèse d’informations complexes pour une présentation orale courte</li>
+          <li>H3 : Réponse argumentée aux questions scientifiques</li>
+        </ul>
+      </div>
+
+      <div class="project-section">
+        <h3>impact</h3>
+        <p>
+          Ce projet renforce la capacité à communiquer efficacement des données scientifiques en anglais, compétence essentielle pour les études supérieures, la recherche internationale et les présentations en congrès ou séminaires académiques.
+        </p>
+      </div>
+
+      <div class="project-tags">
+        <span class="tag">anglais scientifique</span>
+        <span class="tag">immuno-neuro</span>
+        <span class="tag">présentation orale</span>
+        <span class="tag">Communication scientifique</span>
+      </div>
+    </article>
+
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-about">
+        <h3>Portfolio Neurosciences</h3>
+        <p>
+          Vive la neurobiologie et la psychologie
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:i.chebraoui@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/ismael-chebraoui-743615363/">LinkedIn</a></li>
+          <li><a href="tel:+33749320000">Téléphone : 07 49 32 00 00</a></li>
+          <li><a href="https://github.com/ichebraoui-lab">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Portfolio Neurosciences. Conçu pour l'excellence académique.</p>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
